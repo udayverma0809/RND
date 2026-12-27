@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RND Jewellers Sanwerwala, Depalpur</title>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@300;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+:root{--m:#61140e;--d:#3a0a07;--i:#fff8f0;--g:#d9b26a;--h:'Marcellus','Tiro Devanagari Hindi',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--m);color:var(--i);font:300 1.05rem/1.65 Mukta,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.2}
+h1{font-size:clamp(2.4rem,9vw,5rem)}h2{font-size:2rem;margin-bottom:1.2rem}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
+nav{position:sticky;top:0;z-index:6;background:var(--d);display:flex;gap:1.1rem;justify-content:center;flex-wrap:wrap;padding:calc(.7rem + env(safe-area-inset-top)) .5rem .7rem}
+a{color:inherit}nav a,nav button{text-decoration:none;background:0;border:0;color:var(--i);font:500 1rem Mukta,sans-serif;cursor:pointer;border-bottom:2px solid transparent}
+nav a.on{border-color:var(--g)}
+.page{display:none}.page.on{display:block;animation:in .8s}
+@keyframes in{from{opacity:0;clip-path:circle(0 at 50% 0)}to{opacity:1;clip-path:circle(150% at 50% 0)}}
+section{max-width:960px;margin:auto;padding:4rem 1.2rem;text-align:center}
+.hero{min-height:85vh;display:grid;place-content:center;justify-items:center;position:relative;gap:1rem}
+.halo{position:absolute;width:min(130vw,760px);opacity:.08;animation:spin 60s linear infinite;fill:var(--i);left:50%;top:50%;translate:-50% -50%}
+@keyframes spin{to{rotate:360deg}}
+.logo{width:130px;fill:var(--i)}
+.btn{display:inline-block;border:1px solid var(--g);padding:.6rem 1.4rem;margin:.3rem;border-radius:99px;text-decoration:none;background:0;color:var(--i);font:500 1rem Mukta,sans-serif;cursor:pointer;transition:.3s}
+.btn:hover{background:var(--g);color:var(--d)}
+.marq{overflow:hidden;white-space:nowrap;border-block:1px solid var(--g);padding:.6rem 0;font:1.3rem var(--h);color:var(--g)}
+.marq div{display:inline-block;animation:run 22s linear infinite}@keyframes run{to{transform:translateX(-50%)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.2rem}
+.arch{aspect-ratio:3/4;border:1px solid var(--g);outline:1px solid var(--g);outline-offset:6px;border-radius:999px 999px 6px 6px;background:var(--d);display:flex;flex-direction:column;justify-content:flex-end;padding:1rem;transition:transform .25s}
+.arch small{opacity:.65}
+.rv{opacity:0;transform:translateY(40px) scale(.94);transition:.8s}.rv.see{opacity:1;transform:none}
+table{width:100%;border-collapse:collapse;margin-bottom:2rem}td,th{padding:.9rem;border-bottom:1px solid #d9b26a66;font-weight:500}
+input,select{font:inherit;padding:.5rem;border-radius:6px;border:1px solid var(--g);background:var(--i);color:var(--d);max-width:100%;margin:.3rem}
+footer{background:var(--d)}
+#load{position:fixed;inset:0;z-index:9;background:var(--m);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;text-align:center;transition:opacity .7s}
+#load .logo{width:180px}
+#load path{animation:fly 1.4s cubic-bezier(.2,.9,.2,1.2) both;transform-origin:0 0}
+@keyframes fly{from{opacity:0;transform:translate(var(--x),var(--y)) rotate(220deg) scale(.2)}}
+.word{animation:word 1s 1.9s both;font:3rem var(--h);letter-spacing:.2em}
+@keyframes word{from{opacity:0;letter-spacing:.8em}}
+#lang{visibility:hidden}#lang.go{visibility:visible;animation:in .7s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}canvas{display:none}}
+header{position:sticky;top:0;z-index:6;background:var(--d);border-bottom:1px solid var(--g);display:flex;justify-content:space-between;align-items:center;padding:calc(.6rem + env(safe-area-inset-top)) 1rem .6rem}
+header b{font:1.2rem var(--h);letter-spacing:.1em}header nav{position:static;background:0;padding:0}
+.band{position:relative}.band.iv{background:var(--i);color:var(--d)}.iv .btn,.iv .arch{color:var(--i)}.iv .btn{color:var(--d)}
+.band h2::after{content:"❖";display:block;font-size:1rem;color:var(--g);margin-top:.4rem}
+.head{padding:3rem 1rem 2rem;background:repeating-radial-gradient(circle at 50% 120%,transparent 0 34px,#d9b26a22 35px 36px),var(--d);text-align:center;border-bottom:3px double var(--g)}
+.arch{box-shadow:inset 0 0 0 7px var(--d),inset 0 0 0 8px var(--g);position:relative;overflow:hidden;padding:1.4rem 1rem}
+.arch::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#fff3 50%,transparent 60%);translate:-100% 0;animation:shine 5s infinite}
+@keyframes shine{60%,100%{translate:100% 0}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.box{border:1px solid var(--g);outline:1px solid #d9b26a66;outline-offset:5px;border-radius:14px;padding:1.6rem 1rem;text-decoration:none;display:block;transition:translate .3s}.box:hover{translate:0 -6px}
+.btn.on{background:var(--g);color:var(--d)}footer{text-align:center;padding:2rem 1rem}
+@media(max-width:640px){header{justify-content:center}header nav{position:fixed;top:auto;bottom:0;left:0;right:0;background:var(--d);border-top:1px solid var(--g);justify-content:space-around;gap:0;flex-wrap:nowrap;padding:.8rem 0 calc(.8rem + env(safe-area-inset-bottom))}header nav>*{font-size:.85rem}footer{padding-bottom:6rem}}
+</style>
+</head>
+<body>
+<div id="load">
+<svg class="logo" viewBox="-120 -120 240 240"></svg>
+<div class="word">RND</div><div>JEWELLERS<br>Sanwerwala</div>
+<div id="lang"><p>Choose your language / भाषा चुनें</p><button class="btn" data-l="en">English</button><button class="btn" data-l="hi">हिन्दी</button></div>
+</div>
+<canvas></canvas>
+<header><b>RND ❖</b><nav><a href="#home" data-t="Home|होम"></a><a href="#show" data-t="Showcase|प्रदर्शनी"></a><a href="#rates" data-t="Rates|भाव"></a><a href="#visit" data-t="Visit|पधारें"></a><button id="sw" data-t="हिन्दी|English"></button></nav></header>
+<main><div class="page" id="home"><section class="hero"><svg class="halo" viewBox="-120 -120 240 240"></svg><svg class="logo" viewBox="-120 -120 240 240"></svg><h1>RND Jewellers</h1><p  data-t="Sanwerwala. Our family’s jewellery showroom in Depalpur.|सांवेरवाला। देपालपुर में हमारा पारिवारिक ज्वेलरी शोरूम।"></p><div><a class="btn" href="#show" data-t="See the collections|कलेक्शन देखें"></a><a class="btn" href="#rates" data-t="Today’s gold rate|आज का सोने का भाव"></a></div></section><div class="marq"><div id="mq"></div></div><div class="band iv"><section class="rv"><h2  data-t="Where would you like to go?|आप क्या देखना चाहेंगे?"></h2><div class="cards"><a class="box" href="#show"><h3  data-t="Collections|कलेक्शन"></h3><p  data-t="Necklaces to anklets.|हार से पायल तक।"></p></a><a class="box" href="#rates"><h3  data-t="Gold rates|सोने के भाव"></h3><p  data-t="Live indicative prices.|लाइव सांकेतिक भाव।"></p></a><a class="box" href="#visit"><h3  data-t="Visit us|हमसे मिलें"></h3><p  data-t="Map, timings and contact.|नक्शा, समय और संपर्क।"></p></a></div></section></div><div class="band"><section class="rv"><h2  data-t="Made for your occasions|आपके हर शुभ अवसर के लिए"></h2><p  data-t="Gold, silver, diamond and Kundan jewellery, with custom designs on request and authenticity certificates.|सोना, चांदी, हीरा और कुंदन के आभूषण। पसंद के डिज़ाइन और प्रामाणिकता प्रमाणपत्र भी।"></p></section></div></div>
+<div class="page" id="show"><div class="head"><h1  data-t="Showcase|प्रदर्शनी"></h1></div><div class="band"><section class="rv"><h2  data-t="Our collections|हमारे कलेक्शन"></h2><button class="btn on" data-f="all" data-t="All|सभी"></button><button class="btn" data-f="neck" data-t="Neck|गला"></button><button class="btn" data-f="ear" data-t="Ears|कान"></button><button class="btn" data-f="hand" data-t="Hands|हाथ"></button><button class="btn" data-f="foot" data-t="Feet|पैर"></button><div class="grid" id="cols" style="margin-top:1.5rem"></div></section></div><div class="band iv"><section class="rv"><h2  data-t="The showroom and events|शोरूम और आयोजन"></h2><div class="grid" id="room"></div><br><p  data-t="Event announcements will appear here.|आयोजनों की जानकारी यहाँ दिखेगी।"></p></section></div></div>
+<div class="page" id="rates"><div class="head"><h1  data-t="Gold and silver rates|सोने-चांदी के भाव"></h1></div><div class="band"><section class="rv"><p id="date"></p><table><tbody id="tb"></tbody></table><p  data-t="Indicative Indore-region estimate from the live international price, before GST and making charges. Confirm the final rate at the showroom.|लाइव अंतरराष्ट्रीय भाव से इंदौर क्षेत्र का सांकेतिक अनुमान, GST और मेकिंग चार्ज अलग। अंतिम भाव शोरूम पर पूछें।"></p><small>Spot: gold-api.com · FX: Frankfurter</small></section></div><div class="band iv"><section class="rv"><h2  data-t="Estimate the metal value|धातु की कीमत का अनुमान"></h2><select id="k"></select><input id="w" type="number" min="0" placeholder="grams / ग्राम"><p id="est" style="font:2rem var(--h)">—</p></section></div></div>
+<div class="page" id="visit"><div class="head"><h1  data-t="Visit us|हमसे मिलें"></h1></div><div class="band"><section class="rv"><div class="cards"><div class="box"><h3  data-t="Address|पता"></h3><p  data-t="132 MG Road, main market, Depalpur, Madhya Pradesh|132 एमजी रोड, मुख्य बाज़ार, देपालपुर, मध्य प्रदेश"></p></div><div class="box"><h3  data-t="Timings|समय"></h3><p  data-t="10:00 AM to 7:00 PM|सुबह 10:00 से शाम 7:00 बजे तक"></p></div><div class="box"><h3  data-t="Talk to us|हमसे बात करें"></h3><a class="btn" id="wa">WhatsApp</a><a class="btn" id="call" data-t="Call|कॉल करें"></a></div></div></section></div><div class="band iv"><section class="rv"><div style="position:relative;height:380px;border:2px solid var(--g);border-radius:14px;overflow:hidden">
+<a href="https://maps.app.goo.gl/WB5uvr3zTEffj1M16" target="_blank" rel="noopener" style="position:absolute;inset:0;display:grid;place-content:center;gap:.4rem;background:#61140e;color:#fff8f0;text-decoration:none;padding:1rem">
+<span style="font-size:3.5rem">📍</span><b>RND Jewellers</b><span>132 MG Road, Depalpur</span><u data-t="Tap to open the map|नक्शा खोलने के लिए दबाएँ"></u></a>
+<iframe title="Map to RND Jewellers" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" src="https://www.google.com/maps?q=Ratanlal+Narayanji+Soni,+132+MG+Road,+Depalpur,+Madhya+Pradesh&output=embed"></iframe></div><br><a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/WB5uvr3zTEffj1M16" data-t="Get directions|रास्ता देखें"></a></section></div></div>
+</main>
+<footer>RND Jewellers · Sanwerwala · Depalpur</footer>
+<script>
+/* EDIT HERE */
+const PHONE="";                 // e.g. "919800000000"
+let RATES={"24K":0,"22K":0,"18K":0,"Silver / चांदी":0},AT=null,FAIL=false;
+// Raises the international price to local level (duty + premium). Tune against the shop's rate.
+const PREMIUM=1.15;
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+let L=0;
+// emblem: four seed petals, eight flames, centre star
+let e='<path d="M-14 0Q0-14 14 0Q0 14-14 0" transform="translate(0 0)" opacity="0"/>';
+const part=(d,r,i,flip)=>`<g transform="rotate(${r}) scale(${flip},1)"><path style="--x:${(i%2?1:-1)*90}px;--y:-160px;animation-delay:${i*.09}s" d="${d}"/></g>`;
+let n=0;e='';
+for(let r=0;r<360;r+=90){e+=part('M0-112Q14-92 0-72Q-14-92 0-112',r,n++,1);for(const f of[1,-1])e+=part('M22-92C54-66 4-52 26-28C-2-40 2-56 16-68C24-76 26-82 22-92Z',r,n++,f)}
+e+=part('M0-30Q4-4 30 0Q4 4 0 30Q-4 4-30 0Q-4-4 0-30Z',0,n,1);
+$$('svg').forEach(s=>s.innerHTML=e);
+const C=[["Necklaces","हार"],["Chains","चेन"],["Pendants","पेंडेंट"],["Rings","अंगूठियाँ"],["Earrings","झुमके व बालियाँ"],["Bracelets","ब्रेसलेट"],["Anklets","पायल"],["Kundan","कुंदन"]];
+const R=[["Showroom front","शोरूम"],["Inside the store","अंदर का दृश्य"],["Events","आयोजन"]];
+// Put a photo in an arch with style="background:url(photo.jpg) center/cover"
+const card=c=>`<div class="arch rv"><h3 data-t="${c[0]}|${c[1]}"></h3><small data-t="Photo coming soon|फ़ोटो जल्द"></small></div>`;
+$('#cols').innerHTML=C.map(card).join('');$('#room').innerHTML=R.map(card).join('');
+const G=['neck','neck','neck','hand','ear','hand','foot','neck'];
+function stamp(){const t=AT&&AT.toLocaleTimeString('en-IN');$('#date').textContent=FAIL?(L?'लाइव भाव अभी उपलब्ध नहीं':'Live rate unavailable right now')+(t?' · '+t:''):t?(L?'अपडेट: ':'Updated ')+t:'…'}
+function paint(){
+document.documentElement.lang=L?'hi':'en';
+$$('[data-t]').forEach(x=>x.textContent=x.dataset.t.split('|')[L]);
+const m=C.map(c=>c[L]).join('  ✦  ')+'  ✦  ';$('#mq').textContent=m+m;
+stamp();
+}
+const inr=v=>v?'₹'+Math.round(v).toLocaleString('en-IN'):'—';
+function table(){$('#tb').innerHTML='<tr><th></th><th>1 g</th><th>10 g</th></tr>'+Object.entries(RATES).map(([k,v])=>`<tr><td>${k}</td><td>${inr(v)}</td><td>${inr(v*10)}</td></tr>`).join('');calc()}
+function calc(){$('#est').textContent=inr(RATES[$('#k').value]*Math.max(0,$('#w').value))}
+$('#k').innerHTML=Object.keys(RATES).map(k=>`<option>${k}</option>`).join('');
+$('#k').onchange=$('#w').oninput=calc;table();
+if(PHONE){$('#wa').href='https://wa.me/'+PHONE;$('#call').href='tel:+'+PHONE}
+else $$('#wa,#call').forEach(b=>b.onclick=()=>alert(L?'नंबर जल्द जोड़ा जाएगा':'Number coming soon'));
+function route(){const h=location.hash.slice(1),id=['show','rates','visit'].includes(h)?h:'home';
+$$('.page').forEach(p=>p.classList.toggle('on',p.id==id));$$('nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+id));scrollTo(0,0)}
+onhashchange=route;route();
+setTimeout(()=>$('#lang').classList.add('go'),2600);
+$$('[data-l]').forEach(b=>b.onclick=()=>{L=b.dataset.l=='hi'?1:0;paint();const l=$('#load');l.style.opacity=0;setTimeout(()=>l.remove(),700)});
+$('#sw').onclick=()=>{L^=1;paint()};
+paint();
+const get=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+// Main source updates by the minute; the backup updates daily
+const CDN='https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/';
+async function fast(){const[g,a,f]=await Promise.all([get('https://api.gold-api.com/price/XAU'),get('https://api.gold-api.com/price/XAG'),get('https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR')]);return[g.price*f.rates.INR,a.price*f.rates.INR]}
+async function backup(){const[g,a]=await Promise.all([get(CDN+'xau.json'),get(CDN+'xag.json')]);return[g.xau.inr,a.xag.inr]}
+async function live(){try{
+const[g,a]=await fast().catch(backup),m=PREMIUM/31.1035,k=g*m;
+if(!(k>0&&a>0))throw 0;
+RATES={"24K":k,"22K":k*.916,"18K":k*.75,"Silver / चांदी":a*m};AT=new Date();FAIL=false}catch(e){FAIL=true}
+table();stamp()}
+live();setInterval(live,60000);
+$$('[data-f]').forEach(b=>b.onclick=()=>{$$('[data-f]').forEach(x=>x.classList.toggle('on',x==b));$$('#cols .arch').forEach((a,i)=>a.style.display=b.dataset.f=='all'||G[i]==b.dataset.f?'':'none')});
+const io=new IntersectionObserver(a=>a.forEach(x=>x.isIntersecting&&x.target.classList.add('see')));$$('.rv').forEach(x=>io.observe(x));
+$$('.arch').forEach(a=>{a.onpointermove=v=>{const r=a.getBoundingClientRect();a.style.transform=`perspective(600px) rotateY(${(v.clientX-r.left)/r.width*20-10}deg) rotateX(${10-(v.clientY-r.top)/r.height*20}deg)`};a.onpointerleave=()=>a.style.transform=''});
+// gold dust, with a burst wherever you tap
+const cv=$('canvas'),c=cv.getContext('2d');let P=[];
+const size=()=>{cv.width=innerWidth;cv.height=innerHeight};size();onresize=size;
+const add=(x,y,vx,vy)=>P.push({x,y,vx,vy,s:Math.random()*2+1});
+for(let i=0;i<45;i++)add(Math.random()*innerWidth,Math.random()*innerHeight,0,.3+Math.random()*.5);
+onpointerdown=v=>{for(let i=0;i<14;i++)add(v.clientX,v.clientY,Math.cos(i)*2,Math.sin(i)*2)};
+(function tick(){c.clearRect(0,0,cv.width,cv.height);c.fillStyle='#d9b26a';
+P.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(i<45){if(p.y>cv.height)p.y=0}else p.s*=.96;c.fillRect(p.x,p.y,p.s,p.s)});
+P=P.filter((p,i)=>i<45||p.s>.3);requestAnimationFrame(tick)})();
+</script>
+</body>
+</html>
